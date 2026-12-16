@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { BrandPaw } from "../components/BrandPaw";
-import { APP_STORE_URL, GOOGLE_PLAY_URL, detectStoreTarget } from "../lib/storeTarget";
+import { appInstallUrl, trackCtaClick, type WebCtaSource } from "../lib/webCta";
 import {
   VaccinePassClosedError,
   fetchVaccinePass,
@@ -142,26 +142,90 @@ function PetPhoto({ pet }: { pet: VaccinePass["pet"] }) {
   return <img className="pass-pet-photo" src={sources[idx]} alt="" onError={() => setIdx((i) => i + 1)} />;
 }
 
-/** 앱 받기: 기기 OS 에 맞는 스토어로. 데스크톱은 홈(두 스토어 안내)으로. */
-function storeUrl(): string {
-  const target = detectStoreTarget();
-  if (target === "ios") return APP_STORE_URL;
-  if (target === "android") return GOOGLE_PLAY_URL;
-  return "/";
-}
-
+/** 하단 서명. 가입 입구는 PassInvite 카드 하나로 모아 클릭 측정이 갈리지 않게 한다. */
 function PassFooter() {
-  const [href] = useState(storeUrl);
   return (
     <footer className="pass-footer">
-      <span className="pass-footer-brand">
+      <a className="pass-footer-brand" href="/">
         <BrandPaw size={20} />
-        발도장으로 만든 접종 카드
-      </span>
-      <a className="pass-footer-cta" href={href}>
-        앱 받기 ›
+        발도장으로 만든 펫 패스
       </a>
     </footer>
+  );
+}
+
+type InviteVariant = PassScope | "CLOSED";
+
+interface InviteLink {
+  label: string;
+  target: "APP_INSTALL" | "PARTNER";
+}
+
+interface InviteCopy {
+  source: WebCtaSource;
+  title: string;
+  body: string;
+  primary: InviteLink;
+  sub: InviteLink;
+}
+
+const STORE_UTM: Record<InviteVariant, string> = { CARE: "care", ENTRY: "entry", GROOMING: "grooming", CLOSED: "closed" };
+
+function inviteCopy(variant: InviteVariant, petName: string): InviteCopy {
+  switch (variant) {
+    case "CARE":
+      return {
+        source: "PASS_CARE",
+        title: `${petName} 보호자가 발도장으로 만든 안내서예요`,
+        body: "우리 아이 돌봄 안내서와 펫 패스, 발도장에서 무료로 만들 수 있어요",
+        primary: { label: "앱에서 무료로 만들기", target: "APP_INSTALL" },
+        sub: { label: "호텔·돌봄 매장을 운영한다면 ›", target: "PARTNER" },
+      };
+    case "CLOSED":
+      return {
+        source: "PASS_CLOSED",
+        title: "펫 패스는 발도장 앱에서 만들어요",
+        body: "접종 기록과 돌봄 안내를 링크로 전할 수 있어요. 무료예요.",
+        primary: { label: "앱 받기", target: "APP_INSTALL" },
+        sub: { label: "매장 사장님이라면 ›", target: "PARTNER" },
+      };
+    default:
+      return {
+        source: variant === "GROOMING" ? "PASS_GROOMING" : "PASS_ENTRY",
+        title: "사장님, 손님 접종 확인 QR로 받아 보세요",
+        body: `${variant === "GROOMING" ? "미용실 입구" : "입구"}에 매장 QR을 붙여 두면, 손님이 발도장 앱으로 찍고 펫 패스를 바로 보여 줘요. 무료예요.`,
+        primary: { label: "매장 QR 무료로 받기", target: "PARTNER" },
+        sub: { label: "반려견 보호자라면 앱 받기 ›", target: "APP_INSTALL" },
+      };
+  }
+}
+
+/** 공개 페이지 아래 가입 입구. 정보·고지 뒤에 두고, 패스의 일부로 보이지 않게 점선 카드로 구분한다. */
+function PassInvite({ variant, petName = "" }: { variant: InviteVariant; petName?: string }) {
+  const copy = inviteCopy(variant, petName.trim() || "이 아이");
+  const [storeHref] = useState(() => appInstallUrl(STORE_UTM[variant]));
+  const hrefOf = (link: InviteLink) =>
+    link.target === "PARTNER" ? `/partner?from=${copy.source.toLowerCase()}` : storeHref;
+  const onClick = (link: InviteLink) => () => trackCtaClick(copy.source, link.target);
+  const closed = variant === "CLOSED";
+  return (
+    <aside className={`pass-invite${closed ? " pass-invite--closed" : ""}`} aria-label="발도장 소개">
+      <div className="pass-invite-head">
+        <BrandPaw size={28} />
+        <p className="pass-invite-title">{copy.title}</p>
+      </div>
+      <p className="pass-invite-body">{copy.body}</p>
+      <a
+        className={`p-btn ${closed ? "p-btn--ghost" : "p-btn--primary"} pass-invite-btn`}
+        href={hrefOf(copy.primary)}
+        onClick={onClick(copy.primary)}
+      >
+        {copy.primary.label}
+      </a>
+      <a className="pass-invite-sub" href={hrefOf(copy.sub)} onClick={onClick(copy.sub)}>
+        {copy.sub.label}
+      </a>
+    </aside>
   );
 }
 
@@ -219,6 +283,7 @@ export function VaccinePassPage() {
           </div>
         </section>
       )}
+      {state.kind === "closed" && <PassInvite variant="CLOSED" />}
 
       {state.kind === "error" && (
         <section className="pass-status pass-closed">
@@ -306,6 +371,8 @@ function PassContent({ data }: { data: VaccinePass }) {
         </p>
         <p>이 링크는 {formatKstUntil(data.expiresAt)} 까지 유효해요</p>
       </div>
+
+      <PassInvite variant={scope} petName={data.pet.name} />
     </>
   );
 }

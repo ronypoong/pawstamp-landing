@@ -2296,13 +2296,12 @@ a:hover {
 }
 
 .pass-footer {
-  margin-top: 32px;
+  margin-top: 24px;
   padding: 16px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
   font-size: 13px;
   color: var(--text-muted);
 }
@@ -2311,15 +2310,63 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.pass-footer-cta {
-  display: inline-flex;
+/* 가입 입구 카드 — 정보 카드(실선)와 달리 점선으로 '패스의 일부가 아님'을 구분. 초록·빨강은 상태색이라 버튼은 차콜(p-btn--primary). */
+.pass-invite {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1.5px dashed var(--border);
+}
+
+.pass-invite--closed {
+  margin-top: 16px;
+}
+
+.pass-invite-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pass-invite-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.pass-invite-body {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.pass-invite-btn {
+  width: 100%;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+.pass-invite-sub {
+  display: flex;
+  justify-content: center;
   align-items: center;
   min-height: 44px;
+  margin-top: 2px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--primary-dark);
-  white-space: nowrap;
+  color: var(--text-muted);
+  text-decoration: none;
 }
 
 .pass-skeleton {
