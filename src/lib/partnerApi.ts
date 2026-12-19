@@ -3,6 +3,8 @@
 // - 401 이면 토큰을 지우고 PartnerAuthError 를 던진다 → 화면이 로그인으로 보낸다.
 // - 업체에는 손님이 보낸 반려동물 정보만 내려온다(보호자 이름·연락처·userId 없음).
 
+import { partnerSignupFrom } from "./partnerSource";
+
 const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "https://paw.rubi-on.com/api/v1";
 
@@ -260,7 +262,7 @@ export function sendPartnerCode(email: string): Promise<void> {
 export async function verifyPartnerCode(email: string, code: string): Promise<VerifyResult> {
   const result = await request<VerifyResult>(
     "/partner/auth/email/verify",
-    { method: "POST", body: JSON.stringify({ email, code }) },
+    { method: "POST", body: JSON.stringify({ email, code, from: partnerSignupFrom() }) },
     false,
   );
   setPartnerToken(result.accessToken);
