@@ -22,6 +22,7 @@ import { PartnerProfilePage } from "./pages/partner/PartnerProfilePage";
 import { PartnerVerifyPage } from "./pages/partner/PartnerVerifyPage";
 import { PartnerLocationPage } from "./pages/partner/PartnerLocationPage";
 import { PartnerDeletePage } from "./pages/partner/PartnerDeletePage";
+import { PartnerKitPage } from "./pages/partner/PartnerKitPage";
 
 export default function App() {
   return (
@@ -34,6 +35,8 @@ export default function App() {
       <Route path="/i/pass/:token" element={<VaccinePassPage />} />
       {/* 업체(사장님) 포털: 로그인 후 화면은 사이트 헤더/푸터 없이 파트너 전용 껍데기로. */}
       <Route path="/partner/login" element={<PartnerLoginPage />} />
+      {/* 매장 방문용 인쇄물(운영자용, 로그인 불필요·noindex). */}
+      <Route path="/partner/kit" element={<PartnerKitPage />} />
       <Route element={<PartnerLayout />}>
         <Route path="/partner/dashboard" element={<PartnerDashboardPage />} />
         <Route path="/partner/venues/new" element={<PartnerVenueNewPage />} />

@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BrandPaw } from "../../components/BrandPaw";
-import { QrCode } from "../../components/QrCode";
 import { verificationStep } from "../../lib/partnerApi";
 import { usePartner } from "./PartnerLayout";
 import { VenueTitle } from "./VenueTitle";
 import { UnlistedBanner } from "./UnlistedBanner";
-
-type PaperSize = "A4" | "A5";
+import { PosterSheet, type PaperSize } from "./PosterSheet";
 
 const PAPER_LABEL: Record<PaperSize, string> = { A4: "A4 · 입구·벽", A5: "A5 · 카운터 스탠드" };
 
@@ -114,43 +112,12 @@ export function PartnerPosterPage() {
         </aside>
 
         <div className="poster-preview">
-          <article className={`poster-sheet poster-sheet--${size.toLowerCase()}${verified ? "" : " is-unverified"}`} aria-label={`${size} 포스터 미리보기`}>
-            {!verified && (
-              <div className="poster-watermark" aria-label="인증 후 인쇄해 주세요">
-                <span>인증 후 인쇄해 주세요</span>
-              </div>
-            )}
-            <div className="poster-inner">
-            <header className="poster-top">
-              <BrandPaw size={40} className="poster-seal" />
-              <span>발도장 펫 패스 체크인</span>
-            </header>
-            <p className="poster-venue">{venue.name}</p>
-            <h2 className="poster-headline">
-              휴대폰 카메라로 찍고
-              <br />
-              <em>방문 도장</em> 받기
-            </h2>
-            <div className="poster-qr">
-              <QrCode value={venue.checkinUrl} size="100%" label={`${venue.name} 체크인 QR`} />
-            </div>
-            <ol className="poster-steps">
-              <li>
-                <b>1</b>카메라로 찍기
-              </li>
-              <li>
-                <b>2</b>반려견 고르기
-              </li>
-              <li>
-                <b>3</b>도장 받기
-              </li>
-            </ol>
-            <p className="poster-sub">앱이 없어도 괜찮아요. 찍으면 설치 안내가 나와요.</p>
-            <p className="poster-legal">
-              펫 패스는 보호자가 앱에 기록한 접종 정보를 보여주는 확인 보조 도구예요. 공식 증명서를 대신하지 않아요.
-            </p>
-            </div>
-          </article>
+          <PosterSheet
+            size={size}
+            venueName={venue.name}
+            qrValue={venue.checkinUrl}
+            watermark={verified ? undefined : "인증 후 인쇄해 주세요"}
+          />
         </div>
       </div>
     </div>

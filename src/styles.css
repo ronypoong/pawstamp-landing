@@ -3491,6 +3491,412 @@ a:hover {
   }
 }
 
+/* ─── 매장 방문 자료 /partner/kit ───────────── */
+/* 흑백 인쇄 기준: 연한 배경색으로 칸을 나누지 않고 잉크 테두리로 구분, 넓은 검정 면 없음, 강조는 굵기로도. */
+.kit-gray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.kit-gray input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+.kit-gray-preview .poster-sheet {
+  filter: grayscale(1);
+}
+
+/* 견본 스탠드: 매장명 빈칸 + 모서리 '견본' 표시 */
+.poster-venue--blank {
+  color: var(--text-muted);
+  border-bottom: 0.5cqw dashed var(--text-muted);
+  padding: 0 4cqw 0.5cqw;
+}
+.poster-sheet--sample::after {
+  content: "견본";
+  position: absolute;
+  top: 4cqw;
+  right: 4cqw;
+  padding: 1cqw 3cqw;
+  border: 0.5cqw solid var(--ink);
+  border-radius: 999px;
+  font-size: 3.4cqw;
+  font-weight: 900;
+  color: var(--ink);
+}
+.poster-qr-placeholder {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.8cqw dashed var(--text-muted);
+  border-radius: 2cqw;
+  font-size: 9cqw;
+  font-weight: 900;
+  color: var(--text-muted);
+}
+
+/* A4 소개서: 왼쪽 정렬 편지형. 1cqw ≈ 2.1mm(A4 폭 기준), 8pt ≈ 1.35cqw 아래로 두지 않는다. */
+.kit-flyer {
+  position: relative;
+}
+.kit-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqw 7cqw 4.4cqw;
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.kit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kit-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-size: 2.2cqw;
+  font-weight: 800;
+  color: var(--seal-ink);
+}
+.kit-seal {
+  width: 5cqw;
+  height: 5cqw;
+}
+.kit-top-note {
+  font-size: 1.7cqw;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.kit-hero {
+  margin-top: 4cqw;
+}
+.kit-eyebrow {
+  margin: 0;
+  font-size: 1.9cqw;
+  font-weight: 800;
+  color: var(--seal-ink);
+}
+.kit-headline {
+  margin: 1.2cqw 0 0;
+  font-size: 5.1cqw;
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.kit-headline em {
+  font-style: normal;
+  color: var(--seal);
+}
+.kit-lead {
+  margin: 2cqw 0 0;
+  max-width: 76cqw;
+  font-size: 2.1cqw;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.kit-chips {
+  list-style: none;
+  margin: 2.2cqw 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4cqw;
+}
+.kit-chips li {
+  display: inline-flex;
+  align-items: center;
+  height: 4.2cqw;
+  padding: 0 2.2cqw;
+  border: 0.2cqw solid var(--ink);
+  border-radius: 999px;
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.kit-mid {
+  margin-top: 3.8cqw;
+  display: grid;
+  grid-template-columns: 1fr 36cqw;
+  gap: 4cqw;
+  align-items: start;
+}
+.kit-values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+}
+.kit-values li {
+  display: flex;
+  gap: 2cqw;
+}
+.kit-value-no {
+  flex: none;
+  font-size: 2.3cqw;
+  font-weight: 900;
+  color: var(--seal);
+  line-height: 1.3;
+}
+.kit-values h3 {
+  margin: 0;
+  font-size: 2.3cqw;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.kit-values p {
+  margin: 0.6cqw 0 0;
+  font-size: 1.8cqw;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.kit-preview {
+  margin: 0;
+  padding: 2.4cqw 2.4cqw 1.6cqw;
+  border: 0.3cqw solid var(--ink);
+  border-radius: 3cqw;
+}
+.kit-preview-head {
+  padding-bottom: 1cqw;
+  font-size: 1.8cqw;
+  font-weight: 800;
+}
+.kit-preview ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kit-preview li {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 0.9cqw 0;
+}
+.kit-preview li + li {
+  border-top: 0.15cqw solid var(--border);
+}
+.kit-preview-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  border: 0.2cqw solid var(--text-muted);
+  font-size: 1.8cqw;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.kit-preview-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.kit-preview-main strong {
+  font-size: 1.8cqw;
+  font-weight: 800;
+}
+.kit-preview-main small {
+  font-size: 1.45cqw;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.kit-preview-main > span {
+  font-size: 1.45cqw;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.kit-badge {
+  flex: none;
+  padding: 0.4cqw 1.2cqw;
+  border: 0.18cqw solid currentColor;
+  border-radius: 999px;
+  font-size: 1.4cqw;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.kit-badge--valid {
+  color: var(--primary-dark);
+}
+.kit-badge--expiring {
+  color: var(--warn-ink);
+}
+.kit-preview figcaption {
+  margin-top: 0.6cqw;
+  text-align: center;
+  font-size: 1.4cqw;
+  color: var(--text-muted);
+}
+.kit-how {
+  margin-top: 3.8cqw;
+  display: grid;
+  grid-template-columns: 11.5cqw 1fr;
+  gap: 4cqw;
+  align-items: center;
+  margin-bottom: 3cqw;
+}
+.kit-thumb {
+  margin: 0;
+}
+.kit-thumb figcaption {
+  margin-top: 1cqw;
+  font-size: 1.4cqw;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-align: center;
+}
+.kit-flyer .poster-sheet--thumb {
+  max-width: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 148 / 210;
+  border: 0.15cqw solid var(--ink);
+  border-radius: 0.6cqw;
+  box-shadow: none;
+  background: #fff;
+}
+.kit-h3 {
+  margin: 0;
+  font-size: 2.3cqw;
+  font-weight: 800;
+}
+.kit-steps {
+  list-style: none;
+  margin: 1.6cqw 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+.kit-steps li {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+.kit-steps b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.7cqw;
+}
+.kit-steps p {
+  margin: 0;
+  font-size: 1.9cqw;
+  line-height: 1.4;
+}
+.kit-steps strong {
+  font-size: 1.9cqw;
+  font-weight: 800;
+}
+.kit-steps span {
+  font-size: 1.7cqw;
+  color: var(--text-muted);
+}
+.kit-steps span::before {
+  content: " · ";
+}
+.kit-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  flex-shrink: 0;
+  padding: 3cqw 4cqw;
+  border: 0.3cqw solid var(--ink);
+  border-radius: 3cqw;
+}
+.kit-cta-text {
+  flex: 1;
+  min-width: 0;
+}
+.kit-cta h3 {
+  margin: 0;
+  font-size: 3cqw;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.kit-cta p {
+  margin: 1cqw 0 0;
+  font-size: 1.9cqw;
+  color: var(--text-muted);
+}
+.kit-cta .kit-url {
+  margin-top: 1.6cqw;
+  font-size: 1.8cqw;
+  font-weight: 800;
+  color: var(--ink);
+}
+.kit-cta .kit-contact {
+  margin-top: 0.4cqw;
+  font-size: 1.6cqw;
+}
+.kit-cta .kit-handwrite {
+  margin-top: 2cqw;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.4cqw;
+  font-size: 1.6cqw;
+  font-weight: 700;
+  color: var(--ink);
+}
+.kit-handwrite span {
+  flex: 1;
+  max-width: 30cqw;
+  border-bottom: 0.2cqw solid var(--ink);
+  height: 3.2cqw;
+}
+.kit-qr {
+  flex: none;
+  width: 17cqw;
+  padding: 1cqw;
+  border: 0.35cqw solid var(--ink);
+  border-radius: 2cqw;
+  background: #fff;
+}
+.kit-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kit-legal {
+  margin: 2cqw 0 0;
+  font-size: 1.45cqw;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.kit-legal b {
+  color: var(--ink);
+}
+@media print {
+  .kit-gray-preview .poster-sheet {
+    filter: none;
+  }
+  .kit-flyer .poster-sheet--thumb {
+    width: 100%;
+    height: auto;
+  }
+}
+
 /* ─── 파트너 소개 /partner ──────────────────── */
 .pi-hero {
   padding: 40px 0 48px;
